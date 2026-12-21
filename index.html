@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f6f7fa">
+<meta name="description" content="Apprendre les mathématiques et la physique depuis les bases, sans connexion.">
+<title>Radicelle</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icone.svg">
+<link rel="apple-touch-icon" href="./icone-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radicelle">
+<script id="renvoi">
+// Ouvert par double-clic, ce fichier ne peut pas fonctionner : on va vers la version PC.
+if (location.protocol === 'file:') location.replace(location.pathname.includes('/dist/pwa/') ? '../pc/Radicelle.html' : 'dist/pc/Radicelle.html');
+</script>
+  <script type="module" crossorigin src="./index-DMPvo5YC.js"></script>
+  <link rel="stylesheet" crossorigin href="./style-BQ_6V9n6.css">
+</head>
+<body>
+<div id="app"><p id="attente" style="font-family:sans-serif;text-align:center;margin:40vh 20px 0">Ouverture de Radicelle…</p></div>
+<script>
+// Si l'app ne démarre pas, dire pourquoi au lieu d'attendre sans fin.
+(function () {
+  var raison = '';
+  window.addEventListener('error', function (e) { raison = raison || e.message || 'un fichier de l’app n’a pas pu être chargé'; }, true);
+  window.addEventListener('unhandledrejection', function (e) { raison = raison || String(e.reason && e.reason.message || e.reason); });
+  setTimeout(function () {
+    var p = document.getElementById('attente');
+    if (p) p.textContent = 'Radicelle n’a pas pu démarrer. ' + (raison ? 'Raison : ' + raison + '. ' : '') + 'Essaie de recharger la page, ou de l’ouvrir dans un navigateur à jour (Chrome, Edge ou Firefox).';
+  }, 15000);
+})();
+</script>
+<noscript>Radicelle a besoin de JavaScript pour fonctionner.</noscript>
+</body>
+</html>
