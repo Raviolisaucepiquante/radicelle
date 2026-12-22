@@ -1,6 +1,6 @@
 /* Radicelle hors ligne : tous les fichiers sont gardés à l'installation, puis servis depuis l'appareil. */
-const VERSION = 'radicelle-7bce654afdc7';
-const FICHIERS = ["./","./icone-180.png","./icone-192.png","./icone-512.png","./icone.svg","./index-pQrdvP_m.js","./index.html","./manifest.webmanifest","./style-D4OWQpGD.css"];
+const VERSION = 'radicelle-bf2157c12cbd';
+const FICHIERS = ["./","./icone-180.png","./icone-192.png","./icone-512.png","./icone.svg","./index-3CAPs6uL.js","./index.html","./manifest.webmanifest","./style-D4OWQpGD.css"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))));
